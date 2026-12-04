@@ -12,6 +12,37 @@
   }
 }
 
+@mixin hover-swap {
+  display: grid;
+  place-items: center;
+
+  > * {
+    grid-area: 1 / 1;
+  }
+
+  > :last-child {
+    visibility: hidden;
+  }
+
+  @media (hover: hover) {
+    &:hover > :first-child {
+      visibility: hidden;
+    }
+
+    &:hover > :last-child {
+      visibility: visible;
+    }
+  }
+
+  &:focus-visible > :first-child {
+    visibility: hidden;
+  }
+
+  &:focus-visible > :last-child {
+    visibility: visible;
+  }
+}
+
 @mixin page-padding {
   padding-inline: 16px;
 

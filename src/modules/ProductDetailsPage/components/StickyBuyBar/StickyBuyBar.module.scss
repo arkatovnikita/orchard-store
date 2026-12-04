@@ -94,5 +94,8 @@
   color: var(--color-green);
   background-color: var(--color-brand-soft);
   opacity: 1;
-  cursor: default;
+}
+
+.hoverSwap {
+  @include hover-swap;
 }

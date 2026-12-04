@@ -8,6 +8,7 @@ import HeartIcon from '../../../../assets/icons/heart.svg?react';
 import HeartFilledIcon from '../../../../assets/icons/heart-filled.svg?react';
 import PlusIcon from '../../../../assets/icons/plus.svg?react';
 import CheckIcon from '../../../../assets/icons/check.svg?react';
+import MinusIcon from '../../../../assets/icons/minus.svg?react';
 
 const MAX_COLORS = 5;
 
@@ -29,18 +30,19 @@ export const ProductCard = ({ product, showFullPrice = true }: Props) => {
     isNew,
   } = product;
 
-  const { inCart, favorite, handleAddToCart, handleToggleFavorite } =
+  const { inCart, favorite, handleToggleCart, handleToggleFavorite } =
     useProductActions(product);
 
   const productLink = `/product/${itemId}`;
   const hasDiscount = showFullPrice && fullPrice > price;
   const discount = Math.round(((fullPrice - price) / fullPrice) * 100);
-  let addLabel = 'Add to cart';
+  const canRemove = inCart && inStock;
+  let cartLabel = 'Add to cart';
 
   if (!inStock) {
-    addLabel = 'Out of stock';
+    cartLabel = 'Out of stock';
   } else if (inCart) {
-    addLabel = 'Added to cart';
+    cartLabel = 'Remove from cart';
   }
 
   const visibleColors = colors.slice(0, MAX_COLORS);
@@ -125,13 +127,21 @@ export const ProductCard = ({ product, showFullPrice = true }: Props) => {
             type="button"
             className={classNames(styles.addButton, {
               [styles.addButtonActive]: inCart,
+              [styles.hoverSwap]: canRemove,
             })}
-            aria-label={addLabel}
-            title={addLabel}
+            aria-label={cartLabel}
+            title={cartLabel}
             disabled={!inStock}
-            onClick={handleAddToCart}
+            onClick={handleToggleCart}
           >
-            {inCart ? <CheckIcon /> : <PlusIcon />}
+            {canRemove && (
+              <>
+                <CheckIcon />
+                <MinusIcon />
+              </>
+            )}
+
+            {!canRemove && (inCart ? <CheckIcon /> : <PlusIcon />)}
           </button>
         </div>
       </div>

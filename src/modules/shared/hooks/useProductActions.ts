@@ -4,15 +4,18 @@ import { useFavorites } from '../context/FavoritesContext';
 import { useToast } from '../context/ToastContext';
 
 export const useProductActions = (product: Product) => {
-  const { addToCart, isInCart } = useCart();
+  const { addToCart, removeFromCart, isInCart } = useCart();
   const { toggleFavorite, isFavorite } = useFavorites();
   const { showToast } = useToast();
 
   const inCart = isInCart(product.itemId);
   const favorite = isFavorite(product.itemId);
 
-  const handleAddToCart = () => {
+  const handleToggleCart = () => {
     if (inCart) {
+      removeFromCart(product.itemId);
+      showToast(`${product.name} removed from cart`);
+
       return;
     }
 
@@ -33,5 +36,5 @@ export const useProductActions = (product: Product) => {
     }
   };
 
-  return { inCart, favorite, handleAddToCart, handleToggleFavorite };
+  return { inCart, favorite, handleToggleCart, handleToggleFavorite };
 };
