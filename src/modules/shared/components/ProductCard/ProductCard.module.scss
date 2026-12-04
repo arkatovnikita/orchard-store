@@ -216,7 +216,10 @@
   color: var(--color-green);
   background-color: var(--color-brand-soft);
   transform: none;
-  cursor: default;
+}
+
+.hoverSwap {
+  @include hover-swap;
 }
 
 .cardSkeleton,

@@ -33,9 +33,9 @@ const SORT_OPTIONS = [
 ];
 
 const PER_PAGE_OPTIONS = [
-  { value: '4', label: '4' },
-  { value: '8', label: '8' },
-  { value: '16', label: '16' },
+  { value: '6', label: '6' },
+  { value: '12', label: '12' },
+  { value: '24', label: '24' },
   { value: 'all', label: 'All' },
 ];
 
@@ -62,7 +62,10 @@ export const CatalogPage = () => {
 
   const optionFilter = OPTION_FILTERS[category];
   const sort = searchParams.get('sort') || 'age';
-  const perPage = searchParams.get('perPage') || 'all';
+  const perPageParam = searchParams.get('perPage') ?? '';
+  const perPage = PER_PAGE_OPTIONS.some(({ value }) => value === perPageParam)
+    ? perPageParam
+    : 'all';
   const page = Number(searchParams.get('page')) || 1;
 
   const filters: CatalogFilters = useMemo(

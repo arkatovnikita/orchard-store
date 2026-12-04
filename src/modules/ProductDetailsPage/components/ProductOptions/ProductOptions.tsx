@@ -20,7 +20,7 @@ const SUMMARY_SPECS_COUNT = 4;
 
 export const ProductOptions = ({ product, details, variants }: Props) => {
   const navigate = useNavigate();
-  const { inCart, favorite, handleAddToCart, handleToggleFavorite } =
+  const { inCart, favorite, handleToggleCart, handleToggleFavorite } =
     useProductActions(product);
   const [buttonsRef, areButtonsInView] = useInView<HTMLDivElement>();
 
@@ -52,6 +52,8 @@ export const ProductOptions = ({ product, details, variants }: Props) => {
   } else if (inCart) {
     buttonText = 'Added to cart';
   }
+
+  const hoverText = inCart && details.inStock ? 'Remove from cart' : undefined;
 
   return (
     <div className={styles.options}>
@@ -157,11 +159,19 @@ export const ProductOptions = ({ product, details, variants }: Props) => {
           type="button"
           className={classNames(styles.addButton, {
             [styles.addButtonActive]: inCart,
+            [styles.hoverSwap]: hoverText,
           })}
           disabled={!details.inStock}
-          onClick={handleAddToCart}
+          onClick={handleToggleCart}
         >
-          {buttonText}
+          {hoverText ? (
+            <>
+              <span>{buttonText}</span>
+              <span>{hoverText}</span>
+            </>
+          ) : (
+            buttonText
+          )}
         </button>
 
         <button
@@ -192,9 +202,10 @@ export const ProductOptions = ({ product, details, variants }: Props) => {
         price={details.priceDiscount}
         fullPrice={details.priceRegular}
         buttonText={buttonText}
+        hoverText={hoverText}
         isAdded={inCart}
         isDisabled={!details.inStock}
-        onAdd={handleAddToCart}
+        onClick={handleToggleCart}
       />
     </div>
   );

@@ -8,9 +8,10 @@ type Props = {
   price: number;
   fullPrice: number;
   buttonText: string;
+  hoverText?: string;
   isAdded: boolean;
   isDisabled: boolean;
-  onAdd: () => void;
+  onClick: () => void;
 };
 
 export const StickyBuyBar = ({
@@ -20,9 +21,10 @@ export const StickyBuyBar = ({
   price,
   fullPrice,
   buttonText,
+  hoverText,
   isAdded,
   isDisabled,
-  onAdd,
+  onClick,
 }: Props) => (
   <div
     className={classNames(styles.bar, { [styles.visible]: isVisible })}
@@ -51,12 +53,20 @@ export const StickyBuyBar = ({
       type="button"
       className={classNames(styles.button, {
         [styles.buttonAdded]: isAdded,
+        [styles.hoverSwap]: hoverText,
       })}
       disabled={isDisabled}
       tabIndex={isVisible ? 0 : -1}
-      onClick={onAdd}
+      onClick={onClick}
     >
-      {buttonText}
+      {hoverText ? (
+        <>
+          <span>{buttonText}</span>
+          <span>{hoverText}</span>
+        </>
+      ) : (
+        buttonText
+      )}
     </button>
   </div>
 );
